@@ -4,9 +4,9 @@ Choose which tool signatures OpenCode shows the model up front. Keep an occasion
 
 This is a server plugin for **OpenCode v2**, tested with **2.6.4**. It works with built-in tools, MCP tools, and tools registered by other plugins. It has no runtime dependencies, makes no network requests of its own, and changes only the tool IDs you list.
 
-## Install from GitHub
+## Install from npm
 
-OpenCode can fetch the tagged release directly. You need OpenCode and access to GitHub. There's no separate build or `npm install` step.
+OpenCode fetches [opencode-codemode-tools](https://www.npmjs.com/package/opencode-codemode-tools) from npm when you save your config. There's no separate build or `npm install` step.
 
 1. Open `~/.config/opencode/opencode.json` (or `opencode.jsonc`) for all projects. For one project, use `opencode.json` in its root.
 2. Add the following configuration. **Already have a `plugins` array?** Append just the object containing `package` and `options` to that array. Keep your existing plugins and settings.
@@ -16,7 +16,7 @@ OpenCode can fetch the tagged release directly. You need OpenCode and access to 
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     {
-      "package": "github:odenta/opencode-codemode-tools#v1.0.0",
+      "package": "opencode-codemode-tools@1.0.0",
       "options": {
         "generate_image": "unpin",
         "generate_video": "unpin",
@@ -27,7 +27,7 @@ OpenCode can fetch the tagged release directly. You need OpenCode and access to 
 }
 ```
 
-3. Save the file. Run `opencode debug config` from the project and check that the GitHub entry appears. OpenCode downloads missing plugins in the background. If needed, run `/reload` in OpenCode.
+3. Save the file. Run `opencode debug config` from the project and check that `opencode-codemode-tools` appears. OpenCode downloads missing plugins in the background. If needed, run `/reload` in OpenCode.
 4. Start a fresh session and ask: **“Which of `tools.opencode.models`, `tools.generate_image`, and `tools.generate_video` have full signatures in your Code Mode instructions? Don't call them.”** With these settings, you should see the models signature up front. Media tools remain searchable when available.
 
 The config entry handles both installation and setup. You can skip `opencode plugin add`. An empty `options` object changes nothing.
@@ -87,15 +87,24 @@ If you just want **every** tool on one MCP server to be direct, OpenCode already
 
 | Symptom | Check |
 | --- | --- |
-| Plugin missing from `opencode plugin list` | With `--standalone` on v2.6.4, the list can be empty even when the plugin works. Try the signature check above. If it fails, check `opencode --version`, the GitHub specifier, and network access. |
+| Plugin missing from `opencode plugin list` | With `--standalone` on v2.6.4, the list can be empty even when the plugin works. Try the signature check above. If it fails, check `opencode --version`, the package name, and network access. |
 | Rule has no effect | Check the exact ID, spelling of the mode, and `opencode mcp list` for MCP connections. For another plugin's tools, place this plugin after the one that registers them. |
 | A pinned tool is missing | Confirm the tool exists for your model, provider, and agent. Permissions and model-specific filtering still apply. |
 | Everything appears as direct tools | Check whether the agent denies `execute`. OpenCode exposes permitted tools directly when Code Mode is disabled. |
 | I still see an unpinned tool | A name or short description is expected. Check whether the full parameter signature is still present in a fresh session. |
 
-## Updates and local installation
+## Updates, GitHub, and local installation
 
-For predictable updates, change `#v1.0.0` to the tag of a [new release](https://github.com/odenta/opencode-codemode-tools/releases). To roll back, restore the previous tag. If you prefer to follow ongoing development, `#main` opts into [automatic branch updates](https://opencode.ai/docs/plugins/#manage).
+To update or switch sources, change only `package` in the example above. Keep your existing `options`.
+
+| `package` value | Update behavior |
+| --- | --- |
+| `opencode-codemode-tools@1.0.0` | Stay on this version. Change the version to upgrade or roll back. |
+| `opencode-codemode-tools@^1.0.0` | Automatically follow compatible 1.x releases on npm. |
+| `github:odenta/opencode-codemode-tools#v1.0.0` | Install the [tagged GitHub release](https://github.com/odenta/opencode-codemode-tools/releases/tag/v1.0.0) directly. |
+| `github:odenta/opencode-codemode-tools#main` | Follow the development branch, including unreleased changes. |
+
+See [OpenCode's update rules](https://opencode.ai/docs/plugins/#manage) for more options.
 
 For a local copy, clone the release:
 
