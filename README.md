@@ -27,10 +27,10 @@ OpenCode can fetch the tagged release directly. You need OpenCode and access to 
 }
 ```
 
-3. Save the file. OpenCode downloads missing plugins in the background. Run `opencode plugin list` from the project and look for `code-mode-tools`. If needed, run `/reload` in OpenCode.
+3. Save the file. Run `opencode debug config` from the project and check that the GitHub entry appears. OpenCode downloads missing plugins in the background. If needed, run `/reload` in OpenCode.
 4. Start a fresh session and ask: **“Which of `tools.opencode.models`, `tools.generate_image`, and `tools.generate_video` have full signatures in your Code Mode instructions? Don't call them.”** With these settings, you should see the models signature up front. Media tools remain searchable when available.
 
-The config entry handles both installation and setup. Running `opencode plugin add` separately would give you a second entry without your preferences. An empty `options` object changes nothing.
+The config entry handles both installation and setup. You can skip `opencode plugin add`. An empty `options` object changes nothing.
 
 ## Choose a mode
 
@@ -87,7 +87,7 @@ If you just want **every** tool on one MCP server to be direct, OpenCode already
 
 | Symptom | Check |
 | --- | --- |
-| Plugin missing from `opencode plugin list` | Run `opencode --version` and `opencode debug config` in the target project. Check the GitHub specifier and network access. Use the local installation below if GitHub downloads are restricted. |
+| Plugin missing from `opencode plugin list` | With `--standalone` on v2.6.4, the list can be empty even when the plugin works. Try the signature check above. If it fails, check `opencode --version`, the GitHub specifier, and network access. |
 | Rule has no effect | Check the exact ID, spelling of the mode, and `opencode mcp list` for MCP connections. For another plugin's tools, place this plugin after the one that registers them. |
 | A pinned tool is missing | Confirm the tool exists for your model, provider, and agent. Permissions and model-specific filtering still apply. |
 | Everything appears as direct tools | Check whether the agent denies `execute`. OpenCode exposes permitted tools directly when Code Mode is disabled. |
