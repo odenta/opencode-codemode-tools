@@ -1,0 +1,29 @@
+{
+  "name": "opencode-codemode-tools",
+  "version": "1.0.0",
+  "description": "Pin, unpin, expose directly, or remove individual tools in OpenCode v2.",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/odenta/opencode-codemode-tools.git"
+  },
+  "keywords": ["opencode", "opencode-plugin", "codemode", "mcp", "tools"],
+  "scripts": {
+    "test": "node --test test/plugin.test.mjs",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --target es2022 --module nodenext index.ts"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.6.4",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "glob": "^15.0.9",
+    "minimatch": "^11.0.19",
+    "tar": "^8.0.2"
+  }
+}
